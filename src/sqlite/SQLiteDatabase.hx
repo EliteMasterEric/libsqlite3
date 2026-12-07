@@ -20,7 +20,7 @@ import sqlite._internal.RawSQLiteStatement;
 
 /**
  * Represents an SQLite database that is currently loaded.
- * 
+ *
  * Call `SQLiteDatabase.prepare(sql)` to create a prepared statement, bind values to it, then execute the query.
  */
 @:unreflective
@@ -101,7 +101,7 @@ class SQLiteDatabase
    * Prepare a single SQL statement, to bind arguments and execute.
    * NOTE: Only allows one line of SQL. Use `exec()` to run multiple statements at once (but without being able to bind values).
    * NOTE: Since this compiles a statement, you should store and reuse it (with `reset()` and `clearBindings()`) if you plan to run it later.
-   * 
+   *
    * @param sql The statement to prepare.
    * @return An `SQLiteStatement` that can be executed later.
    */
@@ -172,7 +172,7 @@ class SQLiteDatabase
 
   /**
    * Runs a script of one or more SQL statements in order, such as pragmas or schema creation.
-   * 
+   *
    * The script CANNOT have bound parameters, and rows returned by its statements are discarded.
    * Use `prepare()` to run a single statement that needs parameters or returns rows.
    *
@@ -435,7 +435,7 @@ class SQLiteDatabase
    * Exports the main database into `Bytes`, in the SQLite file format.
    * Works for file and in-memory databases.
    * You can use `SQLite.openFromBytes` to load the result later.
-   * 
+   *
    * @return The database content.
    * @throws SQLiteException `MISUSE` if the database is closed, or the error SQLite reports.
    */
@@ -501,6 +501,14 @@ class SQLiteDatabase
       buffer.setAt(i, 0);
     }
 
+    if (length > FILE_FORMAT_READ_VERSION && bytes.get(FILE_FORMAT_WRITE_VERSION) == 2 && bytes.get(FILE_FORMAT_READ_VERSION) == 2)
+    {
+      // Set the database buffer to always use rollback-journal mode when imported.
+      // This fixes an issue where importing a database from bytes in WAL mode throws an error.
+      buffer.setAt(FILE_FORMAT_WRITE_VERSION, 1);
+      buffer.setAt(FILE_FORMAT_READ_VERSION, 1);
+    }
+
     // FREEONCLOSE ensures SQLite owns the buffer from here on, and frees it even if deserializing fails.
     var flags = SQLITE_DESERIALIZE_FREEONCLOSE | SQLITE_DESERIALIZE_RESIZEABLE;
     if (readOnly) flags |= SQLITE_DESERIALIZE_READONLY;
@@ -519,6 +527,16 @@ class SQLiteDatabase
    * Spare bytes after the content of a deserialized database, as `sqlite3_deserialize` recommends.
    */
   private static inline final DESERIALIZE_PADDING:Int = 20;
+
+  /**
+   * Byte offset of the file format write version.
+   */
+  private static inline final FILE_FORMAT_WRITE_VERSION:Int = 18;
+
+  /**
+   * Byte offset of the file format read version.
+   */
+  private static inline final FILE_FORMAT_READ_VERSION:Int = 19;
 
   private function checkOpen():Void
   {
