@@ -23,10 +23,17 @@ jobs:
     with:
       runner-os: ${{ matrix.os }}
       haxe-version: ${{ matrix.haxe }}
+      # The tests need utest's `@:ignore`, which no haxelib release has yet, and
+      # the library compiles the SQLite bundled with the FunkinCrew hxcpp fork.
       haxe-libs: |
-        utest
+        utest@git:https://github.com/haxe-utest/utest#091ec0ecfef5520a685a42e4ab67da351052ab53
+        hxcpp@git:https://github.com/FunkinCrew/hxcpp#8aa2c9bd5a30501ee099518ac8cd32653ad9c788
       test-cpp:  tests/common.hxml --class-path tests ${{ matrix.flags }}
 
+      # A git install of hxcpp doesn't include the compiled build tool.
       # Test the checked-out commit, not a fresh clone of the library.
       before-tests: |
+        pushd "$(haxelib libpath hxcpp)/tools/hxcpp"
+        echo y | haxe compile.hxml
+        popd
         haxelib dev libsqlite3 .
