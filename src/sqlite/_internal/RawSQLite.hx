@@ -268,7 +268,7 @@ extern class RawSQLite
   @:native("SQLITE_DESERIALIZE_READONLY")
   static var SQLITE_DESERIALIZE_READONLY:Int;
   @:native("sqlite3_serialize")
-  static function sqlite3_serialize(db:RawPointer<RawSQLite>, schema:ConstCharStar, size:RawPointer<Int64>, flags:UInt32):RawPointer<UInt8>;
+  static function sqlite3_serialize(db:RawPointer<RawSQLite>, schema:ConstCharStar, size:RawPointer<RawSQLiteInt64>, flags:UInt32):RawPointer<UInt8>;
   @:native("sqlite3_deserialize")
   static function sqlite3_deserialize(db:RawPointer<RawSQLite>,
     schema:ConstCharStar,

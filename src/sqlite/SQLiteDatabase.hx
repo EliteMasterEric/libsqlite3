@@ -16,6 +16,7 @@ import haxe.Int64;
 import haxe.io.Bytes;
 import sqlite._internal.RawSQLite;
 import sqlite._internal.RawSQLite.*;
+import sqlite._internal.RawSQLiteInt64;
 import sqlite._internal.RawSQLiteStatement;
 
 /**
@@ -443,9 +444,9 @@ class SQLiteDatabase
   {
     checkOpen();
 
-    var rawSize:cpp.Int64 = 0;
+    var rawSize:RawSQLiteInt64 = cast 0;
     var data:RawPointer<UInt8> = sqlite3_serialize(db.raw, "main", RawPointer.addressOf(rawSize), 0);
-    var size:Int64 = rawSize;
+    var size:Int64 = cast rawSize;
     if (data == null)
     {
       // An empty in-memory database has size 0, and SQLite can't allocate 0 bytes.
