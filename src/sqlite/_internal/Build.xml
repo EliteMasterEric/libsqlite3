@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xml>
+	<pragma once="true" />
+
+    <include name="${HXCPP}/src/hx/libs/sqlite/Build.xml"/>
+
+	<files id="haxe">
+		<compilerflag value="-I${SQLITE_DIR}" />
+	</files>
+
+	<files id="__main__">
+		<compilerflag value="-I${SQLITE_DIR}" />
+	</files>
+</xml>

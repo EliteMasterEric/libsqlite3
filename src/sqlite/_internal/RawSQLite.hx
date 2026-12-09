@@ -25,17 +25,7 @@ typedef RawSQLiteExecCallback = Callable<(RawPointer<cpp.Void>, Int, RawPointer<
  * The native `sqlite3` connection, with externs for the SQLite C API.
  * @see `sqlite.SQLite` for the clean Haxe API.
  */
-@:buildXml('
-    <set name="lib_folder" value="${haxelib:libsqlite3}/lib" />
-    <echo value="Using sqlite3 from: ${lib_folder}" />
-    <section>
-        <files id="haxe">
-            <compilerflag value="-I${lib_folder}" />
-            <compilerflag value="-DSQLITE_OMIT_SHARED_CACHE" />
-            <file name="${lib_folder}/sqlite3.c" />
-        </files>
-    </section>
-')
+@:buildXml('<include name="${haxelib:libsqlite3}/src/sqlite/_internal/Build.xml" />')
 @:include("sqlite3.h")
 @:native("sqlite3")
 @:unreflective
