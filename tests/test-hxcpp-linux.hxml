@@ -2,5 +2,8 @@ common.hxml
 
 # flags to test with a Linux release build
 
+# Lime release builds optimize with the analyzer.
+-D analyzer-optimize
+
 --cpp build/hxcpp
 --cmd ./build/hxcpp/TestAll

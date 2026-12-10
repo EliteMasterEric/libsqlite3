@@ -106,6 +106,7 @@ class SQLiteDatabase
    * @param sql The statement to prepare.
    * @return An `SQLiteStatement` that can be executed later.
    */
+  @:analyzer(no_const_propagation) // Prevent optimization ignoring RawPointer.addressOf(rawStatement) and acting like rawStatement is always null.
   public function prepare(sql:String):SQLiteStatement
   {
     checkOpen();

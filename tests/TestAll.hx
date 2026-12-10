@@ -57,6 +57,7 @@ class TestAll
     runner.addCase(new TestDuplicateColumnNames());
     runner.addCase(new TestNullableNumberBind());
     runner.addCase(new TestJsonLossyValues());
+    runner.addCase(new TestAnalyzerOptimize());
 
     Report.create(runner, SuccessResultsDisplayMode.AlwaysShowSuccessResults, HeaderDisplayMode.NeverShowHeader);
     runner.run();
